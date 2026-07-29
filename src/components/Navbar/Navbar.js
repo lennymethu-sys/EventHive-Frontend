@@ -1,29 +1,30 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 
 function Navbar() {
-  const { user, token, logout } = useAuth
+  const { token, logout } = useAuth()
   const navigate = useNavigate()
 
-  function handlelogout() {
+  function handleLogout() {
     logout()
     navigate('/login')
   }
+
   return (
-    <nav style={StyleSheet.nav}>
-      <link to='/' style={styles.brand}>EventHive</link>
-      <div style={styles.link}>
-        <link to="/events" style={styles.link}>Events</link>
+    <nav style={styles.nav}>
+      <Link to='/' style={styles.brand}>🎟️ EventHive</Link>
+      <div style={styles.links}>
+        <Link to="/events" style={styles.link}>Events</Link>
         {token ? (
           <>
-           <Link to="/dashboard" style={styles.link}>Dashboard</Link>
-           <link to="/my-tickets" style={style.link}>My Tickets</link>
-           <button onClick={handlelogout} style={styles.button}>Logout</button>
+            <Link to="/dashboard" style={styles.link}>Dashboard</Link>
+            <Link to="/my-tickets" style={styles.link}>My Tickets</Link>
+            <button onClick={handleLogout} style={styles.button}>Logout</button>
           </>
         ) : (
           <>
-           <Link to="/login" style={styles.link}>Login</Link>
-           <Link to="/register" style={styles.link}>Register</Link>
+            <Link to="/login" style={styles.link}>Login</Link>
+            <Link to="/register" style={styles.link}>Register</Link>
           </>
         )}
       </div>
@@ -42,8 +43,19 @@ const styles = {
   },
   brand: {
     color: '#e94560',
-    TextDecoderation: 'none',
-    fontsize: '1rem'
+    textDecoration: 'none',
+    fontSize: '1.5rem',
+    fontWeight: 'bold'
+  },
+  links: {
+    display: 'flex',
+    gap: '1.5rem',
+    alignItems: 'center'
+  },
+  link: {
+    color: '#fff',
+    textDecoration: 'none',
+    fontSize: '1rem'
   },
   button: {
     background: '#e94560',
@@ -52,9 +64,8 @@ const styles = {
     padding: '0.5rem 1rem',
     borderRadius: '4px',
     cursor: 'pointer',
-    fontsize: '1rem',
-
-   }
+    fontSize: '1rem'
+  }
 }
 
 export default Navbar
