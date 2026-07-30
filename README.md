@@ -1,70 +1,50 @@
-# Getting Started with Create React App
+# EventHive
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+EventHive helps people in Nairobi discover and register for events — from tech meetups to music festivals. This is the frontend, built with React.
 
-## Available Scripts
+## What it looks like
 
-In the project directory, you can run:
+A clean, dark-themed web app where you can browse events, register for them, and manage everything from a personal dashboard. Organizers get tools to create and manage their own events. Admins can oversee the whole platform.
 
-### `npm start`
+## Built with
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React (create-react-app)
+- React Router for navigation
+- Axios for API calls
+- Context API for auth state
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Running it locally
 
-### `npm test`
+You'll need Node.js installed.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/lennymethu-sys/EventHive-Frontend.git
+cd EventHive-Frontend
+npm install
+npm start
+```
 
-### `npm run build`
+Opens at http://localhost:3000. You'll also need the backend running — see the backend repo for setup.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Pages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The app has 9 routes:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **Home** — hero section and featured events
+- **Events** — browse everything that's on
+- **Event Detail** — full info on a single event, with a register button
+- **Login / Register** — auth pages with role selection (attendee or organizer)
+- **Dashboard** — organizers manage their events here
+- **My Tickets** — attendees see and cancel their registrations
+- **Create Event** — organizers add new events (protected)
+- **Admin** — platform-wide event management (admin only)
 
-### `npm run eject`
+Routes that require login redirect to the login page automatically. Role-based routes redirect unauthorized users to the dashboard.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Live app
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+https://eventhive-f.vercel.app
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## License
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT
