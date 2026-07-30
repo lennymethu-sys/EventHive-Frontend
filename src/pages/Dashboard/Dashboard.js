@@ -5,7 +5,7 @@ import api from '../../utils/api'
 
 function Dashboard() {
   const [events, setEvents] = useState([])
-  const { user } = useAuth()
+  // const { user } = useAuth()
   const navigate = useNavigate()
 
   useEffect(() => {
