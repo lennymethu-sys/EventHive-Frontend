@@ -50,7 +50,7 @@ function Login() {
           <button type="submit" style={styles.button}>Login</button>
         </form>
         <p style={styles.footer}>
-          Don't have an account? <Link to="/register">Register</Link>
+          Don't have an account? <Link to="/register">Register</Link> · <Link to="/forgot-password">Forgot password?</Link>
         </p>
       </div>
     </div>
