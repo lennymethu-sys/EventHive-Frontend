@@ -25,8 +25,16 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/my-tickets" element={<ProtectedRoute><MyTickets /></ProtectedRoute>} />
-          <Route path="/events/create" element={<ProtectedRoute><CreateEvent /></ProtectedRoute>} />
-          <Route path="/admin" element={<ProtectedRoute><Admin /></ProtectedRoute>} />
+          <Route path="/events/create" element={
+            <ProtectedRoute allowedRoles={['organizer', 'admin']}>
+              <CreateEvent />
+            </ProtectedRoute>
+          } />
+          <Route path="/admin" element={
+            <ProtectedRoute allowedRoles={['admin']}>
+              <Admin />
+            </ProtectedRoute>
+          } />
         </Routes>
       </Router>
     </AuthProvider>
