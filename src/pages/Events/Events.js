@@ -24,6 +24,7 @@ function Events() {
               <p style={styles.cardText}>📅 {event.date}</p>
               <p style={styles.cardText}>📍 {event.location}</p>
               <p style={styles.cardText}>🎟️ Capacity: {event.capacity}</p>
+              <p style={styles.organizer}>👤 {event.organizer_name}</p>
               <button style={styles.cardBtn}>View Details</button>
             </div>
           ))
@@ -40,6 +41,7 @@ const styles = {
   card: { background: '#fff', border: '1px solid #eee', borderRadius: '8px', padding: '1.5rem', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' },
   cardTitle: { fontSize: '1.2rem', color: '#1a1a2e', marginBottom: '0.5rem' },
   cardText: { color: '#666', fontSize: '0.9rem', marginBottom: '0.3rem' },
+  organizer: { color: '#e94560', fontSize: '0.85rem', marginTop: '0.5rem', fontWeight: '500' },
   cardBtn: { marginTop: '1rem', background: '#e94560', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' }
 }
 
