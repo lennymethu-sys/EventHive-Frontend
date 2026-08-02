@@ -6,6 +6,7 @@ function Register() {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [role, setRole] = useState('attendee')
   const [error, setError] = useState('')
   const navigate = useNavigate()
@@ -29,7 +30,19 @@ function Register() {
         <form onSubmit={handleSubmit} style={styles.form}>
           <input type="text" placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} style={styles.input} required />
           <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} style={styles.input} required />
-          <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} style={styles.input} required />
+          <div style={styles.passwordWrapper}>
+            <input
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              style={styles.passwordInput}
+              required
+            />
+            <button type="button" onClick={() => setShowPassword(!showPassword)} style={styles.eyeBtn}>
+              {showPassword ? '🙈' : '👁️'}
+            </button>
+          </div>
           <select value={role} onChange={e => setRole(e.target.value)} style={styles.input}>
             <option value="attendee">Attendee</option>
             <option value="organizer">Organizer</option>
@@ -49,6 +62,9 @@ const styles = {
   subtitle: { color: '#666', margin: '0 0 1.5rem' },
   form: { display: 'flex', flexDirection: 'column', gap: '1rem' },
   input: { padding: '0.75rem', borderRadius: '4px', border: '1px solid #ddd', fontSize: '1rem' },
+  passwordWrapper: { display: 'flex', alignItems: 'center', border: '1px solid #ddd', borderRadius: '4px', overflow: 'hidden' },
+  passwordInput: { flex: 1, padding: '0.75rem', border: 'none', fontSize: '1rem', outline: 'none' },
+  eyeBtn: { background: 'none', border: 'none', padding: '0.75rem', cursor: 'pointer', fontSize: '1rem' },
   button: { padding: '0.75rem', background: '#e94560', color: '#fff', border: 'none', borderRadius: '4px', fontSize: '1rem', cursor: 'pointer' },
   error: { color: '#e94560', marginBottom: '1rem' },
   footer: { textAlign: 'center', marginTop: '1rem', color: '#666' }
